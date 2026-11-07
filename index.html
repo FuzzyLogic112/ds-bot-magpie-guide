@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DS Bot 与 Magpie 图文教学</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-shot { margin: 0; }
+      .x-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-m); border: 1px solid var(--stroke-secondary); background: var(--fill-tertiary); }
+      .x-shot figcaption { font-size: var(--size-caption); color: var(--text-secondary); padding: 10px 4px 0; }
+      .x-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+      @media (max-width: 760px) { .x-shots { grid-template-columns: minmax(0, 1fr); } }
+      .x-code { margin: 0; padding: 16px 18px; border-radius: var(--r-m); background: var(--fill-tertiary); font: var(--weight-regular) var(--size-small)/1.7 "Geist Mono", ui-monospace, monospace; color: var(--text-primary); overflow-x: auto; white-space: pre; max-width: 100%; }
+      @media (max-width: 899px) { .x-code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all; } }
+      .x-code .x-c { color: var(--text-secondary); }
+      .step .x-code { margin-top: 12px; }
+      .x-logo { display: block; width: 44px; height: 44px; border-radius: var(--r-s); margin-bottom: 12px; }
+      .x-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+      code { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.92em; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">开源工具 · 新手图文教程</p>
+            <h1>DS Bot 与 Magpie 图文教学</h1>
+            <p class="hero__sub">从安装到日常使用，两款开源 AI 工具一页学会</p>
+            <p class="hero__meta">DS Bot 管有记忆的 Bot 团队 · Magpie 管每个 Agent 用哪个模型</p>
+          </div>
+          <aside class="callout" aria-label="下一步">
+            <p class="callout__head"><span class="hark-mark" data-size="16"></span> 下一步</p>
+            <p class="callout__lead"><strong>先把两个工具下载下来。</strong>都是免费开源软件，跟着下面的步骤装就行。</p>
+            <div class="links">
+              <a class="btn" href="https://github.com/Fei2411/DS-Bot/releases/latest" target="_blank" rel="noopener">下载 DS Bot</a>
+              <a class="btn" href="https://usemagpie.ai/" target="_blank" rel="noopener">下载 Magpie</a>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section" id="intro" data-nav="认识">
+          <div class="head">
+            <p class="head__eyebrow">01 · 先认识一下</p>
+            <h2>两款工具各管一件事，正好互补。</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>DS Bot</h3>
+              <p class="quote">把 DeepSeek Harness 变成一支 Bot 团队</p>
+              <ul>
+                <li>社区开源项目（Apache-2.0，GitHub 约 5.9k Star），<strong>不是 DeepSeek 官方产品</strong>。</li>
+                <li>基于 DeepSeek Harness（DSH）：主 Bot Chief 帮你建 Bot、拉群。</li>
+                <li>Bot 有记忆、能群聊协作，能接入微信、QQ、飞书、钉钉、企业微信、Telegram、Discord、Slack。</li>
+                <li>仓库：<a class="link" href="https://github.com/Fei2411/DS-Bot" target="_blank" rel="noopener">github.com/Fei2411/DS-Bot</a></li>
+              </ul>
+            </div>
+            <div>
+              <img class="x-logo" src="mg-icon.png" alt="Magpie 图标" />
+              <h3>Magpie</h3>
+              <p class="quote">让每个 AI Agent 都能用任意模型</p>
+              <ul>
+                <li>开源（MIT，作者 yetone，GitHub 约 2.8 万 Star）。</li>
+                <li>一个菜单栏小工具 + 本地网关 <code>127.0.0.1:3425</code>；额度用完自动切到下一个账号。</li>
+                <li>仓库：<a class="link" href="https://github.com/yetone/magpie" target="_blank" rel="noopener">github.com/yetone/magpie</a> · 官网：<a class="link" href="https://usemagpie.ai" target="_blank" rel="noopener">usemagpie.ai</a></li>
+                <li>注意：usemagpie.co 是非官方站，GitHub 上也有很多同名复制仓库，认准 yetone。</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="callout" aria-label="一句话关系">
+            <p class="callout__head">一句话关系</p>
+            <p class="callout__lead"><strong>DS Bot 管"有记忆的 Bot 团队"，Magpie 管"每个 Agent 用哪个模型"。</strong>Magpie 支持的 Agent 列表里就有 DeepSeek Harness，所以可以用 Magpie 给 DSH / DS Bot 换模型。</p>
+          </aside>
+        </section>
+
+        <section class="section" id="ds-install" data-nav="装 DS Bot">
+          <div class="head">
+            <p class="head__eyebrow">第一部分 · DS Bot 教程 · 02–03</p>
+            <h2>准备好账号，再选一种方式安装 DS Bot。</h2>
+            <p class="head__sub">新手推荐方式一：桌面应用，自带 DSH，无需装 Node 或 DSH。</p>
+          </div>
+          <div class="aside">
+            <h3>准备：DeepSeek 账号或 API Key</h3>
+            <p>一个 DeepSeek 账号（可当场用手机号注册），或在 <a class="link" href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a> 获取的 API Key。</p>
+            <p class="fineprint">DeepSeek 按用量收费，价格见 <a class="link" href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">官方价格页</a>。</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro">
+                <p class="step__num">01</p>
+                <p class="step__eyebrow">推荐新手</p>
+              </div>
+              <div>
+                <h3>方式一：桌面应用</h3>
+                <p>在 <a class="link" href="https://github.com/Fei2411/DS-Bot/releases/latest" target="_blank" rel="noopener">Releases 页</a>按你的系统下载对应文件：</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">系统</th>
+                        <th scope="col">下载哪个文件</th>
+                        <th scope="col">怎么装</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Windows <small>10/11，64 位</small></th>
+                        <td><code>DS-Bot-&lt;版本&gt;-win-x64.exe</code> <span class="pill">约 212 MB</span></td>
+                        <td>双击安装，只装给当前用户，不需要管理员权限，装好自动打开。</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">macOS <small>Apple 芯片</small></th>
+                        <td><code>DS-Bot-&lt;版本&gt;-mac-arm64.zip</code></td>
+                        <td>解压后把 DS Bot 拖进"应用程序"再打开。提示无法检查 App 时：系统设置 → 隐私与安全性 → 仍要打开。</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">macOS <small>Intel 芯片</small></th>
+                        <td><code>DS-Bot-&lt;版本&gt;-mac-x64.zip</code></td>
+                        <td class="muted">同上</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Linux <small>x64</small></th>
+                        <td><code>DS-Bot-&lt;版本&gt;-linux-x86_64.AppImage</code></td>
+                        <td>需 glibc 2.28+，可能要先装 FUSE 2，如 Ubuntu 24.04+ 用 <code>sudo apt install libfuse2t64</code>。</td>
+                      </tr>
+                      <tr class="is-highlight">
+                        <th scope="row">Debian / Ubuntu <span class="dot">更推荐</span></th>
+                        <td><code>DS-Bot-&lt;版本&gt;-linux-amd64.deb</code></td>
+                        <td>用系统的软件包方式安装。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro">
+                <p class="step__num">02</p>
+                <p class="step__eyebrow">已装 DSH 桌面端</p>
+              </div>
+              <div>
+                <h3>方式二：作为 DSH 插件</h3>
+                <p>侧栏 <strong>插件</strong> → <strong>添加插件</strong> → 包名填 <code>ds-bot</code>（中国大陆把安装源选"中国大陆镜像源"）→ <strong>安装</strong> → <strong>立即启用</strong>。</p>
+                <p>如果提示"下次启动生效"，就完全退出 DSH 再打开。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro">
+                <p class="step__num">03</p>
+                <p class="step__eyebrow">需 Node.js 22.19+ 和 pnpm</p>
+              </div>
+              <div>
+                <h3>方式三：DSH Web</h3>
+                <p>在终端依次运行：</p>
+<pre class="x-code">npx @deepseek-ai/dsh@0.2.2-rc.1 plugin --profile web add ds-bot
+npx @deepseek-ai/dsh@0.2.2-rc.1 web</pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro">
+                <p class="step__num">04</p>
+                <p class="step__eyebrow">NAS / 常开服务器</p>
+              </div>
+              <div>
+                <h3>方式四：Docker</h3>
+                <p>见仓库的 <a class="link" href="https://github.com/Fei2411/DS-Bot" target="_blank" rel="noopener">docker/ 目录</a>。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="ds-windows">
+          <div class="head">
+            <p class="head__eyebrow">04 · Windows 安装被拦怎么办</p>
+            <h2>安装包暂未签名，Windows 会拦一下，按提示放行即可。</h2>
+          </div>
+          <ul class="checklist">
+            <li>
+              <span class="checklist__item">Edge 提示"不常下载"</span
+              ><span class="checklist__note">··· → 保留 → 显示更多 → 仍然保留</span>
+            </li>
+            <li>
+              <span class="checklist__item">"Windows 已保护你的电脑"</span
+              ><span class="checklist__note">更多信息 → 仍要运行</span>
+            </li>
+            <li>
+              <span class="checklist__item">"智能应用控制已阻止" <small>且没有"仍要运行"按钮</small></span
+              ><span class="chip">别关智能应用控制</span
+              ><span class="checklist__note">改用 DSH 桌面端 + DS Bot 插件（方式二）</span>
+            </li>
+            <li>
+              <span class="checklist__item">杀毒软件拦截 <small>先核对文件再信任</small></span
+              ><span class="checklist__note">在命令提示符运行 <code>certutil -hashfile &lt;文件&gt; SHA256</code>，与 Release 页 SHA256SUMS.txt 对比一致后再选"信任"</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" id="ds-use" data-nav="用 DS Bot">
+          <div class="head">
+            <p class="head__eyebrow">05 · 第一次打开</p>
+            <h2>和 Chief 对话，让它帮你建团队。</h2>
+            <p class="head__sub">口诀：有问题，找 Chief。</p>
+          </div>
+          <div class="prose">
+            <ol class="x-list">
+              <li>第一次打开时，App 会说明数据存放位置（默认在用户文件夹，可一键更换），并可从已有的 DSH 复制 Bot 团队（只读取，不修改）。</li>
+              <li>在设置里配好模型：填 DeepSeek 账号或 API Key。</li>
+              <li>默认有一个主 Bot 叫 <strong>Chief（总管）</strong>，权限最高，能管理其他 Bot 和群聊。官方强烈建议：直接用对话让 Chief 帮你配置。</li>
+            </ol>
+          </div>
+          <aside class="callout" aria-label="示例话术">
+            <p class="callout__head">示例话术，可直接复制给 Chief</p>
+            <p class="callout__lead">"帮我搭一个小团队：一个叫'写手'的 Bot，负责写和改博客文章；一个叫'程序员'的 Bot，负责写代码和审代码。模型都用 deepseek-v4.1-flash。然后拉一个群，把它俩都放进去。"</p>
+            <p class="fineprint">Chief 会自动建好两个 Bot 和群聊"小团队"。</p>
+          </aside>
+          <figure class="x-shot">
+            <img src="ds-team.png" alt="DS Bot 界面：与 Chief 对话创建 Bot 团队" />
+            <figcaption>和 Chief 对话，一句话建好"写手""程序员"两个 Bot 和群聊</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="ds-details">
+          <div class="head">
+            <p class="head__eyebrow">06 · Bot 详情页</p>
+            <h2>每个 Bot 有自己的模型、记忆和用量。</h2>
+          </div>
+          <div class="prose">
+            <ul class="x-list">
+              <li><strong>模型：</strong>每个 Bot 可单独选模型，可随时切换，但建议一个 Bot 长期用一个模型。</li>
+              <li><strong>记忆：</strong>Bot 会记住你的喜好并在下次工作中用上；可在详情页管理记忆，也可以直接跟 Bot 说"记住/忘掉……"。</li>
+            </ul>
+          </div>
+          <figure class="x-shot">
+            <img src="ds-details.png" alt="DS Bot 的 Bot 详情页，显示模型、记忆和用量" />
+            <figcaption>Bot 详情页：模型、记忆、用量一目了然</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="ds-group">
+          <div class="head">
+            <p class="head__eyebrow">07 · 群聊协作</p>
+            <h2>群里由管理员接话，再按需把活派给其他 Bot。</h2>
+          </div>
+          <div class="prose">
+            <ul class="x-list">
+              <li>每个群有一个管理员，你的消息默认由管理员回复，它再按需调用其他 Bot，节省 token。</li>
+              <li>想直接找某个 Bot：输入 <strong>@</strong> 从列表里选。</li>
+              <li>想让 Bot 参考另一段对话：输入框 <strong>+</strong> → <strong>引用对话</strong>。</li>
+              <li>Bot 之间可以用 @ 派活，接活的 Bot 独立完成后把结果发回群里；要停下它，打开群聊详情。</li>
+              <li>群聊有自己的记忆，群外看不到。大任务可以设定<strong>目标（Goal）</strong>：管理员先和你对齐完成标准，再分阶段派给成员并逐段验收。</li>
+            </ul>
+          </div>
+          <figure class="x-shot">
+            <img src="ds-group.png" alt="DS Bot 群聊：Chief 把任务派给写手和程序员" />
+            <figcaption>群聊中 Chief 把任务分派给"写手"和"程序员"</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="ds-more">
+          <div class="head">
+            <p class="head__eyebrow">08 · 更多功能</p>
+            <h2>熟悉之后，可以在设置里打开这些能力。</h2>
+          </div>
+          <div class="cards">
+            <div><h3>用量</h3><p>设置 → 用量，按时间、Bot、模型查看 Token 消耗（见下图）。</p></div>
+            <div><h3>IM 接入</h3><p>设置 → IM，把 Bot 连到 Telegram、微信、飞书、钉钉、企业微信、QQ、Discord、Slack，电脑不需要公网地址。</p></div>
+            <div><h3>连接器</h3><p>设置 → 连接器，连接 GitHub、Gmail 等邮箱和远程 MCP；Bot 写的邮件默认要你确认后才发。</p></div>
+            <div><h3>本地 Agent</h3><p>已在用的 Claude Code、Codex CLI、OpenCode、Devin CLI 等可以直接当 Bot 用（设置 → 本地 Agent）。</p></div>
+            <div><h3>能力</h3><p>设置 → 能力，共享 MCP 服务和技能；Bot 添加的本地 MCP 命令需你批准。</p></div>
+            <div><h3>电脑操控</h3><p>设置 → 电脑操控，按档位授权 Bot 操作指定应用，随时接管。</p></div>
+            <div><h3>Office</h3><p>Bot 能创建和编辑 .docx / .pptx / .xlsx。</p></div>
+            <div><h3>数据</h3><p>全部存在本机 <code>~/.dsh</code> 下的 <code>bot/</code> 和 <code>sessions/</code>，卸载插件不会删除。</p></div>
+          </div>
+          <figure class="x-shot">
+            <img src="ds-usage.png" alt="DS Bot 用量页面，按时间、Bot、模型显示 Token 消耗" />
+            <figcaption>设置 → 用量：按时间、Bot、模型查看 Token 消耗</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="mg-install" data-nav="装 Magpie">
+          <div class="head">
+            <p class="head__eyebrow">第二部分 · Magpie 教程 · 09–10</p>
+            <h2>同时用多个 Agent、多家模型或多个账号，就装 Magpie。</h2>
+            <p class="head__sub">如果只用一个 Agent 配它自家的套餐，就不需要。</p>
+          </div>
+          <div class="prose">
+            <p>支持 macOS、Windows、Linux，可以用菜单栏 App、窗口、终端 TUI、Web 界面或命令行，也能跑在 Docker 和 Termux 上。</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro">
+                <p class="step__num">01</p>
+                <p class="step__eyebrow">最简单</p>
+              </div>
+              <div>
+                <h3>方法一：下载桌面 App</h3>
+                <p>到官网 <a class="link" href="https://usemagpie.ai" target="_blank" rel="noopener">usemagpie.ai</a> 下载。Mac 版已签名公证，会自动更新。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro">
+                <p class="step__num">02</p>
+                <p class="step__eyebrow">终端</p>
+              </div>
+              <div>
+                <h3>方法二：一行命令安装</h3>
+<pre class="x-code">curl -fsSL https://usemagpie.ai/install.sh | sh</pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro">
+                <p class="step__num">03</p>
+                <p class="step__eyebrow">网络不通时</p>
+              </div>
+              <div>
+                <h3>被墙时的备选</h3>
+                <p>给安装命令加 <code>--proxy</code> 或 <code>--mirror</code> 参数；也可以：</p>
+<pre class="x-code">go install github.com/yetone/magpie@latest
+# 或使用 Docker 镜像
+ghcr.io/yetone/magpie</pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro">
+                <p class="step__num">04</p>
+                <p class="step__eyebrow">需要时</p>
+              </div>
+              <div>
+                <h3>卸载</h3>
+                <p>卸载会把各 Agent 的配置恢复原样：</p>
+<pre class="x-code">curl -fsSL https://usemagpie.ai/install.sh | sh -s -- --uninstall</pre>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="mg-use" data-nav="用 Magpie">
+          <div class="head">
+            <p class="head__eyebrow">11 · 第一步</p>
+            <h2>添加模型服务商：选预设，粘贴 API Key。</h2>
+          </div>
+          <div class="prose">
+            <p>打开 Magpie → <strong>Providers（服务商）</strong> → <strong>Add provider（添加）</strong>，选一个预设：DeepSeek、Kimi、智谱 GLM、通义 Qwen、MiniMax、火山方舟、硅基流动、OpenRouter、Ollama 等，粘贴 API Key 即可。</p>
+            <p>也可以直接登录你已有的 Claude、ChatGPT、Copilot、Gemini、Grok 订阅，还能从 CC Switch、Claude Code、Codex 导入现有配置。</p>
+          </div>
+          <figure class="x-shot">
+            <img src="mg-add.png" alt="Magpie 添加服务商界面" />
+            <figcaption>Providers → Add provider：选择预设并粘贴 API Key</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="mg-agents">
+          <div class="head">
+            <p class="head__eyebrow">12 · 第二步</p>
+            <h2>在 Agents 页给每个 Agent 选模型。</h2>
+          </div>
+          <div class="prose">
+            <p>每一行是你电脑上装的一个 Agent（只显示已安装的）。点右侧的模型下拉框，从列表选模型，格式是 <code>服务商/模型</code>。<strong>开一个新会话就生效。</strong></p>
+            <p>下方的 <strong>Profiles（配置档）</strong>可以把整套设置存成"省钱""专注"等方案，一键切换。</p>
+          </div>
+          <figure class="x-shot">
+            <img src="mg-agents.png" alt="Magpie Agents 页面，每个 Agent 右侧有模型选择框" />
+            <figcaption>Agents 页：每个 Agent 单独选模型</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="mg-menubar">
+          <div class="head">
+            <p class="head__eyebrow">13 · 菜单栏快速切换</p>
+            <h2>点菜单栏图标，随时换模型。</h2>
+            <p class="head__sub">Magpie 常驻菜单栏；模型选择器支持搜索。</p>
+          </div>
+          <div class="x-shots">
+            <figure class="x-shot">
+              <img src="mg-panel.png" alt="Magpie 菜单栏弹出面板" />
+              <figcaption>点菜单栏图标弹出的面板</figcaption>
+            </figure>
+            <figure class="x-shot">
+              <img src="mg-picker.png" alt="Magpie 模型选择器，带搜索框" />
+              <figcaption>模型选择器，可直接搜索模型</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="mg-cli">
+          <div class="head">
+            <p class="head__eyebrow">14 · 命令行用法</p>
+            <h2>喜欢终端的话，几条命令就能完成同样的设置。</h2>
+          </div>
+<pre class="x-code">magpie provider add deepseek sk-…              <span class="x-c"># 添加 DeepSeek，只需填 Key</span>
+magpie claude deepseek/deepseek-v4-pro          <span class="x-c"># 让 Claude Code 用 DeepSeek</span>
+magpie codex moonshot/kimi-k2.5                 <span class="x-c"># 让 Codex 用 Kimi</span>
+magpie save work &amp;&amp; magpie use work             <span class="x-c"># 保存并切换配置档</span>
+magpie quota                                    <span class="x-c"># 查看所有套餐剩余额度</span>
+magpie tui                                      <span class="x-c"># 终端里打开完整界面</span></pre>
+          <p class="fineprint">其他支持 base URL 的工具也能接入本地网关：</p>
+<pre class="x-code"><span class="x-c"># OpenAI 兼容工具</span>
+export OPENAI_BASE_URL=http://127.0.0.1:3425/v1     OPENAI_API_KEY=magpie
+<span class="x-c"># Anthropic 兼容工具</span>
+export ANTHROPIC_BASE_URL=http://127.0.0.1:3425     ANTHROPIC_API_KEY=magpie</pre>
+        </section>
+
+        <section class="section" id="mg-routing">
+          <div class="head">
+            <p class="head__eyebrow">15 · 进阶</p>
+            <h2>路由组：多个模型当一个用，额度用完自动切换。</h2>
+            <p class="head__sub">例如 group/daily-coding。一个账号额度用完会自动切到下一个，Agent 不会报错。</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">模式</th>
+                  <th scope="col">怎么分配</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>smart</code></th><td>优先用最快重置的订阅，减少浪费</td></tr>
+                <tr><th scope="row"><code>order</code></th><td>按顺序，前一个不行用下一个</td></tr>
+                <tr><th scope="row"><code>rotate</code></th><td>每轮轮换</td></tr>
+                <tr><th scope="row"><code>usage</code></th><td>先用用得最少的</td></tr>
+                <tr><th scope="row"><code>pace</code></th><td>按周剩余额度分配</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="x-shot">
+            <img src="mg-routing.png" alt="Magpie 路由视图，显示路由组和其中的模型" />
+            <figcaption>路由视图：一个路由组里的多个模型和账号</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="mg-usage">
+          <div class="head">
+            <p class="head__eyebrow">16 · 用量与费用</p>
+            <h2>Usage 页能看到花了多少、还剩多少。</h2>
+          </div>
+          <div class="prose">
+            <p>显示 Token、缓存命中、成本（可按美元或人民币），以及每个账号的余额和额度窗口。</p>
+          </div>
+          <figure class="x-shot">
+            <img src="mg-usage.png" alt="Magpie 用量与费用页面" />
+            <figcaption>Usage 页：Token、缓存命中、成本与账号余额</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="mg-privacy">
+          <div class="head">
+            <p class="head__eyebrow">17 · 隐私提示</p>
+            <h2>三个隐私开关，按需打开或关闭。</h2>
+          </div>
+          <ul class="checklist">
+            <li>
+              <span class="checklist__item">脱敏 <small>提示词里的 API Key、密码、邮箱在本机替换成占位符再发给服务商，回复时再换回</small></span
+              ><span class="chip">默认关闭</span
+              ><span class="checklist__note">设置 → 隐私 → 打开"脱敏"</span>
+            </li>
+            <li>
+              <span class="checklist__item">订阅发现 <small>默认读取 Agent 的登录信息来发现订阅</small></span
+              ><span class="chip chip--solid">默认开启</span
+              ><span class="checklist__note">设置 → 隐私 → Subscription accounts 关闭，或运行 <code>magpie accounts discovery off</code></span>
+            </li>
+            <li>
+              <span class="checklist__item">匿名使用统计 <small>每天发送一次</small></span
+              ><span class="chip chip--solid">默认开启</span
+              ><span class="checklist__note">设置 → 隐私 关闭，或设置 <code>DO_NOT_TRACK=1</code></span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" id="combo" data-nav="搭配">
+          <div class="head">
+            <p class="head__eyebrow">第三部分 · 18 · 两者搭配</p>
+            <h2>用 Magpie 选模型，让 DS Bot 团队跑在上面。</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p></div>
+              <div><h3>先装 Magpie，添加服务商</h3><p>添加 DeepSeek、Kimi 等服务商。</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p></div>
+              <div><h3>给 DeepSeek Harness 选模型</h3><p>在 Magpie 的 Agents 页里找到 DeepSeek Harness，选好模型。</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p></div>
+              <div><h3>DS Bot 自动沿用</h3><p>DS Bot 作为 DSH 插件时，直接使用 DSH 里的模型，于是 Bot 团队就跑在你在 Magpie 里选的模型上。</p></div>
+            </article>
+          </div>
+          <p class="fineprint">注意：DS Bot 桌面应用自带一套 DSH，有自己的模型设置，这种搭配适用于插件方式。</p>
+        </section>
+
+        <section class="section" id="links" data-nav="链接">
+          <div class="head">
+            <p class="head__eyebrow">19 · 常用链接</p>
+            <h2>收藏这几个地址，遇到问题回来查。</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>DS Bot</h3>
+              <ul>
+                <li><a class="link" href="https://github.com/Fei2411/DS-Bot" target="_blank" rel="noopener">GitHub 仓库</a></li>
+                <li><a class="link" href="https://github.com/Fei2411/DS-Bot/releases/latest" target="_blank" rel="noopener">下载最新版</a></li>
+                <li><a class="link" href="https://github.com/Fei2411/DS-Bot/issues/new?template=install.yml" target="_blank" rel="noopener">安装问题反馈</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Magpie</h3>
+              <ul>
+                <li><a class="link" href="https://github.com/yetone/magpie" target="_blank" rel="noopener">GitHub 仓库</a></li>
+                <li><a class="link" href="https://usemagpie.ai/" target="_blank" rel="noopener">官网下载</a></li>
+                <li><a class="link" href="https://usemagpie.ai/docs/start" target="_blank" rel="noopener">入门文档</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>DeepSeek</h3>
+              <ul>
+                <li><a class="link" href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">API 价格</a></li>
+                <li><a class="link" href="https://platform.deepseek.com" target="_blank" rel="noopener">获取 API Key</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>信息整理自两个项目的官方 README，2026 年 11 月。两者都不是 DeepSeek 官方产品。截图来自各项目官方仓库。</p>
+        <nav aria-label="返回各部分" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
+          ><span class="hark-mark"></span><span>built by hark</span></a
+        >
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+  </body>
+</html>
