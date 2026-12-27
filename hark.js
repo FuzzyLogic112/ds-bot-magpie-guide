@@ -100,6 +100,10 @@
       var sync = function (force) {
         var line = window.innerHeight * 0.32, cur = -1;
         targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) cur = i; });
+        // A short final section may never reach the normal activation line.
+        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+          cur = targets.length - 1;
+        }
         if (cur === active && !force) return;
         active = cur;
         links.forEach(function (a, i) { if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
